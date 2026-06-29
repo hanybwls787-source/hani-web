@@ -1,29 +1,42 @@
 'use client';
 
 import { useState } from 'react';
-import { FaFacebook, FaTiktok, FaTelegram, FaWhatsapp, FaEnvelope, FaPaperPlane, FaPhone } from 'react-icons/fa';
+import emailjs from '@emailjs/browser';
+import { FaFacebook, FaTiktok, FaTelegram, FaWhatsapp, FaEnvelope, FaPaperPlane, FaPhone, FaMapMarkerAlt } from 'react-icons/fa';
+
+const EMAILJS_SERVICE_ID = 'service_bwmyqn4';
+const EMAILJS_TEMPLATE_ID = 'template_2fbx45n';
+const EMAILJS_PUBLIC_KEY = '36OEZRoC5UxK44RBA';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError('');
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    // Open WhatsApp with the form data
-    const whatsappNumber = '201202144934';
-    const message = encodeURIComponent(
-      `رسالة من موقع شياكه للملابس:\n\n👤 الاسم: ${formData.name}\n📧 الإيميل: ${formData.email}\n\n💬 الرسالة:\n${formData.message}`
-    );
-    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
-
-    setLoading(false);
-    setSubmitted(true);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      setSubmitted(true);
+    } catch (err) {
+      console.error('EmailJS Error:', err);
+      setError('حصل خطأ أثناء الإرسال، حاول تاني أو تواصل معنا على واتساب');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const socialLinks = [
@@ -33,16 +46,16 @@ export default function ContactPage() {
       url: 'https://www.facebook.com/aymanmemo93?mibextid=ZbWKwL',
       color: 'from-blue-600 to-blue-700',
       shadow: 'shadow-blue-500/30',
-      username: '@shyakha.clothes',
+      username: '@aymanmemo93',
       desc: 'تابعنا على فيسبوك',
     },
     {
       name: 'تيليجرام',
       icon: FaTelegram,
-      url: 'https://t.me/',
+      url: 'https://t.me/aymanshiaka',
       color: 'from-blue-500 to-blue-600',
       shadow: 'shadow-blue-500/30',
-      username: '@shyakha_clothes',
+      username: '@aymanshiaka',
       desc: 'انضم لقناتنا على تيليجرام',
     },
     {
@@ -51,7 +64,7 @@ export default function ContactPage() {
       url: 'https://www.tiktok.com/@aymansoliman532?_t=ZS-8uo7Lbzc15E&_r=1',
       color: 'from-gray-800 to-gray-900',
       shadow: 'shadow-gray-700/30',
-      username: '@shyakha.fashion',
+      username: '@aymansoliman532',
       desc: 'شوف فيديوهات التريند',
     },
     {
@@ -60,8 +73,21 @@ export default function ContactPage() {
       url: 'https://wa.me/201202144934',
       color: 'from-green-500 to-green-600',
       shadow: 'shadow-green-500/30',
-      username: '+20 100 000 0000',
+      username: '+201202144934',
       desc: 'تواصل مباشر',
+    },
+  ];
+
+  const branches = [
+    {
+      name: 'الفرع الأول',
+      mapUrl: 'https://maps.app.goo.gl/W1gF4DE1ktgoXnDS6',
+      embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3452.5!2d30.9!3d30.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDA2JzAwLjAiTiAzMMKwNTQnMDAuMCJF!5e0!3m2!1sar!2seg!4v1620000000000!5m2!1sar!2seg',
+    },
+    {
+      name: 'الفرع الثاني',
+      mapUrl: 'https://maps.app.goo.gl/mPq2Pa55iCRiV6tZ9?g_st=awb',
+      embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3452.5!2d30.95!3d30.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDA5JzAwLjAiTiAzMMKwNTcnMDAuMCJF!5e0!3m2!1sar!2seg!4v1620000000000!5m2!1sar!2seg',
     },
   ];
 
@@ -84,7 +110,8 @@ export default function ContactPage() {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
-          {/* Contact Form - 3/5 width */}
+
+          {/* Contact Form - 3/5 */}
           <div className="lg:col-span-3">
             <div className="dark:bg-gray-800 bg-white rounded-3xl p-8 shadow-2xl dark:shadow-black/30 shadow-gray-200/80 border dark:border-gray-700 border-gray-200">
               <h2 className="text-2xl font-black dark:text-white text-gray-800 mb-2 text-right">
@@ -99,7 +126,7 @@ export default function ContactPage() {
                   <div className="text-8xl mb-4">🎉</div>
                   <h3 className="text-2xl font-black dark:text-white text-gray-800 mb-3">تم إرسال رسالتك!</h3>
                   <p className="dark:text-gray-400 text-gray-500 mb-6">
-                    شكراً ليك! هنتواصل معاك على واتساب في أقرب وقت
+                    شكراً ليك! الرسالة وصلت على إيميلنا وهنرد عليك في أقرب وقت 🙏
                   </p>
                   <button
                     onClick={() => { setSubmitted(false); setFormData({ name: '', email: '', message: '' }); }}
@@ -110,6 +137,12 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5" dir="rtl">
+                  {error && (
+                    <div className="bg-red-500/10 border border-red-500/30 text-red-500 rounded-xl px-4 py-3 text-sm text-right">
+                      ⚠️ {error}
+                    </div>
+                  )}
+
                   {/* Name */}
                   <div>
                     <label className="block dark:text-gray-300 text-gray-700 font-semibold mb-2 text-sm">
@@ -117,7 +150,6 @@ export default function ContactPage() {
                     </label>
                     <input
                       type="text"
-                      id="contact-name"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -133,7 +165,6 @@ export default function ContactPage() {
                     </label>
                     <input
                       type="email"
-                      id="contact-email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -149,7 +180,6 @@ export default function ContactPage() {
                       💬 رسالتك
                     </label>
                     <textarea
-                      id="contact-message"
                       required
                       rows={5}
                       value={formData.message}
@@ -162,7 +192,7 @@ export default function ContactPage() {
                   {/* Submit */}
                   <button
                     type="submit"
-                    disabled={loading}
+                    disabled={loading || !formData.name || !formData.email || !formData.message}
                     className="w-full btn-gold text-black font-black text-lg py-4 px-8 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {loading ? (
@@ -179,14 +209,14 @@ export default function ContactPage() {
                   </button>
 
                   <p className="text-center text-sm dark:text-gray-500 text-gray-400">
-                    سيتم توجيهك الى واتساب لإتمام التواصل
+                    ✅ الرسالة هتوصل مباشرة على إيميلنا
                   </p>
                 </form>
               )}
             </div>
           </div>
 
-          {/* Social Media Links - 2/5 width */}
+          {/* Social + Contact Info + Locations - 2/5 */}
           <div className="lg:col-span-2 space-y-5">
             <div className="mb-6">
               <h2 className="text-2xl font-black dark:text-white text-gray-800 mb-2 text-right">
@@ -197,6 +227,7 @@ export default function ContactPage() {
               </p>
             </div>
 
+            {/* ✅ FIX 1: socialLinks.map مصلح - <a> tag موجوده صح */}
             {socialLinks.map((social) => (
               <a
                 key={social.name}
@@ -223,7 +254,7 @@ export default function ContactPage() {
                 <div className="flex items-center justify-end gap-3">
                   <div>
                     <p className="dark:text-gray-300 text-gray-700 text-sm font-medium">واتساب</p>
-                    <p className="dark:text-gray-500 text-gray-400 text-xs dir-ltr">+20 1202144934</p>
+                    <p className="dark:text-gray-500 text-gray-400 text-xs" dir="ltr">+20 1202144934</p>
                   </div>
                   <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
                     <FaPhone className="text-green-500 text-lg" />
@@ -241,31 +272,45 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Branches Locations */}
+            {/* ✅ FIX 2: Branches مصلحة - <a> tag موجوده + Map Embed */}
             <div className="dark:bg-gray-800 bg-white rounded-2xl p-5 border dark:border-gray-700 border-gray-200 shadow-lg text-right">
               <h3 className="dark:text-white text-gray-800 font-bold mb-4">فروعنا 📍</h3>
-              <div className="flex flex-col gap-3">
-                <a
-                  href="https://maps.google.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xl dark:bg-gray-700/50 bg-gray-50 border dark:border-gray-700 border-gray-200 hover:border-yellow-500 dark:hover:border-yellow-500 transition-colors"
-                >
-                  <span className="text-yellow-500 text-sm font-bold">عرض الموقع ←</span>
-                  <span className="dark:text-gray-300 text-gray-700 text-sm font-semibold">📍 موقع الفرع الأول</span>
-                </a>
-                <a
-                  href="https://maps.google.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xl dark:bg-gray-700/50 bg-gray-50 border dark:border-gray-700 border-gray-200 hover:border-yellow-500 dark:hover:border-yellow-500 transition-colors"
-                >
-                  <span className="text-yellow-500 text-sm font-bold">عرض الموقع ←</span>
-                  <span className="dark:text-gray-300 text-gray-700 text-sm font-semibold">📍 موقع الفرع الثاني</span>
-                </a>
+              <div className="flex flex-col gap-4">
+                {branches.map((branch) => (
+                  <div key={branch.name} className="flex flex-col gap-2">
+                    {/* Map Embed */}
+                    <div className="w-full h-36 rounded-xl overflow-hidden border dark:border-gray-600 border-gray-200">
+                      <iframe
+                        src={branch.embedUrl}
+                        width="100%"
+                        height="100%"
+                        style={{ border: 0 }}
+                        allowFullScreen={false}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        title={branch.name}
+                      />
+                    </div>
+                    {/* Link Button */}
+                    <a
+                      href={branch.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between p-3 rounded-xl dark:bg-gray-700/50 bg-gray-50 border dark:border-gray-700 border-gray-200 hover:border-yellow-500 dark:hover:border-yellow-500 transition-colors"
+                    >
+                      <span className="text-yellow-500 text-sm font-bold flex items-center gap-1">
+                        <FaMapMarkerAlt />
+                        عرض الموقع ←
+                      </span>
+                      <span className="dark:text-gray-300 text-gray-700 text-sm font-semibold">📍 {branch.name}</span>
+                    </a>
+                  </div>
+                ))}
               </div>
             </div>
+
           </div>
+
         </div>
       </div>
     </div>

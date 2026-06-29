@@ -14,7 +14,7 @@ export default function WhatsAppButton() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const whatsappNumber = '201000000000'; // رقم الواتساب
+  const whatsappNumber = '+20 12 02144934'; // رقم الواتساب
   const message = encodeURIComponent('مرحباً، أريد الاستفسار عن المنتجات');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
 
@@ -23,9 +23,8 @@ export default function WhatsAppButton() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`fixed bottom-6 left-6 z-50 transition-all duration-500 ${
-        visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-16 scale-50 pointer-events-none'
-      }`}
+      className={`fixed bottom-6 left-6 z-50 transition-all duration-500 ${visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-16 scale-50 pointer-events-none'
+        }`}
       aria-label="تواصل عبر واتساب"
     >
       <div className="relative float-wa">

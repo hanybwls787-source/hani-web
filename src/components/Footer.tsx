@@ -35,7 +35,7 @@ export default function Footer() {
             <h3 className="text-yellow-500 font-bold text-lg mb-4">تابعنا على</h3>
             <div className="flex gap-4 justify-center md:justify-start">
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/aymanmemo93?mibextid=ZbWKwL"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center hover:bg-blue-500 shadow-lg"
@@ -44,7 +44,7 @@ export default function Footer() {
                 <FaFacebook className="text-white text-lg" />
               </a>
               <a
-                href="https://t.me/"
+                href="https://t.me/aymanshiaka"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center hover:bg-blue-400 shadow-lg"
@@ -53,7 +53,7 @@ export default function Footer() {
                 <FaTelegram className="text-white text-lg" />
               </a>
               <a
-                href="https://tiktok.com"
+                href="https://www.tiktok.com/@aymansoliman532?_t=ZS-8uo7Lbzc15E&_r=1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 shadow-lg"
@@ -62,7 +62,7 @@ export default function Footer() {
                 <FaTiktok className="text-white text-lg" />
               </a>
               <a
-                href="https://wa.me/201000000000"
+                href="https://wa.me/201202144934"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon w-10 h-10 rounded-full bg-green-600 flex items-center justify-center hover:bg-green-500 shadow-lg"
@@ -77,7 +77,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 pt-6 text-center">
           <p className="text-gray-500 text-sm">
-            © 2025 شياكه للملابس. جميع الحقوق محفوظة.
+            © 2026 شياكه للملابس. جميع الحقوق محفوظة.
           </p>
         </div>
       </div>

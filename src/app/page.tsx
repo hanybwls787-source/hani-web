@@ -202,7 +202,7 @@ export default function HomePage() {
             {[
               { emoji: '👖', name: 'بنطلونات', count: '4 موديلات', color: 'from-blue-900 to-indigo-900', cat: 'pants' },
               { emoji: '👔', name: 'قمصان', count: '4 موديلات', color: 'from-purple-900 to-pink-900', cat: 'shirts' },
-              { emoji: '👕', name: 'تيشرتات', count: '5 موديلات', color: 'from-gray-900 to-slate-900', cat: 'tshirts' },
+              { emoji: '👕', name: 'تيشرتات', count: '11 موديل', color: 'from-gray-900 to-slate-900', cat: 'tshirts' },
               { emoji: '👟', name: 'كوتشيهات', count: '4 موديلات', color: 'from-orange-900 to-red-900', cat: 'sneakers' },
             ].map((cat, i) => (
               <Link
